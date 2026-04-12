@@ -32,14 +32,37 @@ public class BookDataLoader {
         }
     }
 
+    // -------------------- GET ALL --------------------
     public List<Book> getBooks() {
         return books;
     }
 
+    // -------------------- GET BY ID --------------------
     public Book getBookById(String id) {
         return books.stream()
                 .filter(b -> b.getItemId().equalsIgnoreCase(id))
                 .findFirst()
                 .orElse(null);
     }
+
+    // -------------------- CREATE --------------------
+    public void addBook(Book book) {
+        books.add(book);
+    }
+
+    // -------------------- UPDATE --------------------
+    public void updateBook(String id, Book updated) {
+        for (int i = 0; i < books.size(); i++) {
+            if (books.get(i).getItemId().equalsIgnoreCase(id)) {
+                books.set(i, updated);
+                return;
+            }
+        }
+    }
+
+    // -------------------- DELETE --------------------
+    public void deleteBook(String id) {
+        books.removeIf(b -> b.getItemId().equalsIgnoreCase(id));
+    }
 }
+

@@ -43,7 +43,7 @@ export default function EditBook({ params }: { params: { id: string } }) {
                 <label className="flex gap-2">
                     <input type="checkbox" {...form.register("available")} />
                     Available
-                </label>
+                </label>Z
 
                 <button className="px-4 py-2 bg-blue-600 text-white rounded">Update</button>
             </form>

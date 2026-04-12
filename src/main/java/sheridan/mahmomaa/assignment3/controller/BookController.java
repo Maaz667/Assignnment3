@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/books")
-@Tag(name = "Books API", description = "Endpoints for accessing book data")
+@Tag(name = "Books API", description = "Endpoints for accessing and modifying book data")
 public class BookController {
 
     private final BookDataLoader loader;
@@ -20,12 +20,14 @@ public class BookController {
         this.loader = loader;
     }
 
+    // -------------------- GET ALL --------------------
     @GetMapping
     @Operation(summary = "Get all books")
     public List<Book> getAllBooks() {
         return loader.getBooks();
     }
 
+    // -------------------- GET BY ID --------------------
     @GetMapping("/{id}")
     @Operation(summary = "Get a book by ID")
     public Book getBookById(@PathVariable String id) {
@@ -35,4 +37,36 @@ public class BookController {
         }
         return book;
     }
+
+    // -------------------- CREATE --------------------
+    @PostMapping
+    @Operation(summary = "Create a new book")
+    public Book createBook(@RequestBody Book book) {
+        loader.addBook(book);
+        return book;
+    }
+
+    // -------------------- UPDATE --------------------
+    @PutMapping("/{id}")
+    @Operation(summary = "Update a book by ID")
+    public Book updateBook(@PathVariable String id, @RequestBody Book updatedBook) {
+        Book existing = loader.getBookById(id);
+        if (existing == null) {
+            throw new BookNotFoundException(id);
+        }
+        loader.updateBook(id, updatedBook);
+        return updatedBook;
+    }
+
+    // -------------------- DELETE --------------------
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Delete a book by ID")
+    public void deleteBook(@PathVariable String id) {
+        Book existing = loader.getBookById(id);
+        if (existing == null) {
+            throw new BookNotFoundException(id);
+        }
+        loader.deleteBook(id);
+    }
 }
+

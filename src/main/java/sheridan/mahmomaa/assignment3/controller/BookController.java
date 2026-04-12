@@ -9,6 +9,7 @@ import sheridan.mahmomaa.assignment3.model.Book;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:3000")
 @RestController
 @RequestMapping("/api/books")
 @Tag(name = "Books API", description = "Endpoints for accessing and modifying book data")
@@ -69,4 +70,5 @@ public class BookController {
         loader.deleteBook(id);
     }
 }
+
 
